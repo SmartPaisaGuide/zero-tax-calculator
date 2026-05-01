@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Salary Restructuring Tool | Smart Paisa Guide</title>
+  <meta name="description" content="Free Salary Restructuring Tool — Check if EPF + NPS structure can bring your taxable income below ₹12L. FY 2025-26 & 2026-27. By Smart Paisa Guide."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --b9:#0a1628;--b8:#0d2144;--b7:#1a3a6b;--b6:#1e4d9b;
+      --b5:#2563c9;--b4:#3b82e8;--b3:#7cb3f5;--b2:#bfdbfe;
+      --b1:#dbeafe;--b0:#eff6ff;
+      --acc:#f5a623;--grn:#16a34a;--gbg:#dcfce7;--gdk:#14532d;
+      --red:#dc2626;--rbg:#fee2e2;--rdk:#7f1d1d;
+      --amb:#d97706;--abg:#fef3c7;
+      --wh:#fff;--g1:#f1f5f9;--g2:#e2e8f0;--g4:#94a3b8;
+      --g5:#64748b;--g6:#475569;--g7:#334155;--g8:#1e293b;
+      --rsm:8px;--rmd:12px;--rlg:18px;--rxl:24px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Baloo 2',sans-serif;background:var(--b9);min-height:100vh;
+      color:var(--g8);padding-bottom:48px;
+      background-image:radial-gradient(ellipse 80% 40% at 50% -5%,rgba(37,99,201,.4) 0%,transparent 70%),
+      radial-gradient(ellipse 40% 25% at 90% 90%,rgba(30,77,155,.2) 0%,transparent 60%);}
+
+    /* ── HEADER ── */
+    .hdr{background:linear-gradient(135deg,var(--b8),var(--b7));border-bottom:1px solid rgba(255,255,255,.1);padding:16px 20px;text-align:center;}
+    .hdr-top{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:3px;}
+    .ytpill{width:32px;height:32px;background:#ff0000;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .ytpill svg{width:18px;height:18px;}
+    .brand{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.02em;}
+    .brand span{color:var(--acc);}
+    .hdr-sub{font-size:11px;color:var(--b2);letter-spacing:.06em;font-weight:500;}
+
+    /* ── HERO ── */
+    .hero{padding:22px 16px 4px;text-align:center;max-width:540px;margin:0 auto;}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,166,35,.15);
+      border:1px solid rgba(245,166,35,.4);color:var(--acc);font-size:11px;font-weight:700;
+      letter-spacing:.08em;padding:5px 14px;border-radius:20px;margin-bottom:10px;}
+    .hero-title{font-size:26px;font-weight:800;color:#fff;line-height:1.25;margin-bottom:6px;}
+    .hero-title .hi{color:var(--acc);}
+    .hero-sub{font-size:13px;color:var(--b2);line-height:1.6;margin-bottom:6px;}
+    .fy-row{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;}
+    .fy-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+      color:#fff;font-size:11px;font-weight:600;padding:4px 12px;border-radius:14px;
+      font-family:'JetBrains Mono',monospace;}
+    .fy-chip.on{background:var(--b6);border-color:var(--b4);}
+
+    /* ── LOGIN GATE ── */
+    #loginGate{max-width:540px;width:calc(100% - 32px);margin:0 auto 16px;
+      background:var(--wh);border-radius:var(--rxl);padding:28px 22px;
+      box-shadow:0 8px 32px rgba(0,0,0,.18);animation:slideUp .5s cubic-bezier(.4,0,.2,1) both;}
+    .lock-icon{text-align:center;font-size:40px;margin-bottom:12px;}
+    .gate-title{font-size:20px;font-weight:800;color:var(--b7);text-align:center;margin-bottom:6px;}
+    .gate-sub{font-size:13px;color:var(--g5);text-align:center;line-height:1.6;margin-bottom:20px;}
+    .gate-benefits{background:var(--b0);border-radius:var(--rmd);padding:14px 16px;margin-bottom:20px;}
+    .gate-benefit{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--g6);
+      margin-bottom:8px;line-height:1.5;}
+    .gate-benefit:last-child{margin-bottom:0;}
+    .gate-benefit .ck{color:var(--grn);font-weight:700;flex-shrink:0;}
+    .field-wrap{margin-bottom:14px;}
+    .field-lbl{font-size:11px;font-weight:700;color:var(--g5);margin-bottom:5px;letter-spacing:.03em;}
+    .field-inp{width:100%;padding:12px 14px;border:2px solid var(--g2);border-radius:var(--rmd);
+      font-family:'Baloo 2',sans-serif;font-size:14px;color:var(--g8);outline:none;
+      transition:border-color .2s,box-shadow .2s;}
+    .field-inp:focus{border-color:var(--b5);box-shadow:0 0 0 4px rgba(37,99,201,.08);}
+    .field-inp::placeholder{color:var(--g4);}
+    .btn-submit{width:100%;padding:14px;background:var(--b5);color:#fff;border:none;
+      border-radius:var(--rmd);font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:700;
+      cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;margin-bottom:10px;}
+    .btn-submit:hover{background:var(--b6);box-shadow:0 4px 16px rgba(37,99,201,.35);}
+    .btn-submit:active{transform:scale(.98);}
+    .btn-submit:disabled{background:var(--g4);cursor:not-allowed;}
+    .gate-err{font-size:12px;color:var(--red);text-align:center;margin-top:6px;display:none;}
+    .gate-ok{font-size:12px;color:var(--grn);text-align:center;margin-top:6px;display:none;}
+    .gate-terms{font-size:10px;color:var(--g4);text-align:center;line-height:1.6;}
+    .gate-terms a{color:var(--b5);text-decoration:none;}
+
+    /* spinner */
+    .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);
+      border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* ── TOOL WRAPPER (hidden until login) ── */
+    #toolWrap{display:none;}
+
+    /* ── PURPOSE BOX ── */
+    .purpose-box{background:rgba(37,99,201,.22);border:1px solid rgba(59,130,232,.4);
+      border-radius:var(--rmd);padding:12px 16px;margin:0 auto 14px;
+      max-width:540px;width:calc(100% - 32px);font-size:12px;color:var(--b2);line-height:1.7;}
+    .purpose-box strong{color:#fff;}
+    .purpose-box .tag{display:inline-block;background:rgba(245,166,35,.18);
+      border:1px solid rgba(245,166,35,.4);color:var(--acc);font-size:10px;font-weight:700;
+      padding:2px 8px;border-radius:10px;margin-bottom:6px;letter-spacing:.06em;}
+
+    /* ── MAIN CARD ── */
+    .card{background:var(--wh);border-radius:var(--rxl);margin:0 auto 14px;
+      padding:22px 18px;max-width:540px;width:calc(100% - 32px);
+      box-shadow:0 8px 32px rgba(0,0,0,.18);animation:slideUp .5s cubic-bezier(.4,0,.2,1) both;}
+    @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    /* user strip */
+    .user-strip{display:flex;align-items:center;justify-content:space-between;
+      background:var(--b0);border-radius:var(--rmd);padding:10px 14px;margin-bottom:16px;}
+    .user-info{display:flex;align-items:center;gap:8px;}
+    .user-avatar{width:32px;height:32px;background:var(--b5);border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+    .user-name{font-size:12px;font-weight:700;color:var(--b7);}
+    .user-email{font-size:11px;color:var(--g5);}
+    .logout-btn{font-size:11px;color:var(--red);cursor:pointer;font-weight:700;
+      background:none;border:none;font-family:'Baloo 2',sans-serif;padding:4px 8px;
+      border-radius:var(--rsm);transition:background .15s;}
+    .logout-btn:hover{background:var(--rbg);}
+
+    .sec-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--b5);
+      text-transform:uppercase;display:flex;align-items:center;gap:6px;margin-bottom:12px;}
+    .sec-lbl::after{content:'';flex:1;height:1px;background:var(--g2);}
+
+    .ctc-wrap{background:var(--b0);border:2px solid var(--b2);border-radius:var(--rmd);
+      padding:14px 16px;margin-bottom:18px;transition:border-color .2s,background .2s;}
+    .ctc-wrap:focus-within{border-color:var(--b5);background:#fff;box-shadow:0 0 0 4px rgba(37,99,201,.08);}
+    .ctc-lbl{font-size:11px;font-weight:700;color:var(--g5);margin-bottom:5px;letter-spacing:.03em;}
+    .ctc-row{display:flex;align-items:baseline;gap:5px;}
+    .ctc-sym{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:var(--b6);}
+    .ctc-inp{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;
+      color:var(--b8);border:none;outline:none;background:transparent;width:100%;min-width:0;}
+    .ctc-words{font-size:11px;color:var(--g4);margin-top:3px;font-style:italic;}
+
+    .sliders-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+    .sl-card{background:var(--g1);border-radius:var(--rmd);padding:12px 14px;}
+    .sl-lbl{font-size:10px;font-weight:700;color:var(--g5);letter-spacing:.04em;margin-bottom:3px;}
+    .sl-val{font-family:'JetBrains Mono',monospace;font-size:21px;font-weight:700;color:var(--b7);margin-bottom:7px;}
+    .sl-cap{font-size:10px;color:var(--g4);margin-top:4px;font-family:'JetBrains Mono',monospace;}
+    .sl-note{font-size:10px;color:var(--b5);margin-top:3px;font-style:italic;}
+    input[type=range]{-webkit-appearance:none;width:100%;height:5px;border-radius:3px;
+      background:var(--b2);outline:none;cursor:pointer;}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;
+      border-radius:50%;background:var(--b5);box-shadow:0 1px 4px rgba(37,99,201,.4);
+      cursor:pointer;transition:transform .15s;}
+    input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2);}
+    input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;
+      background:var(--b5);border:none;cursor:pointer;}
+
+    .fixed-row{display:flex;justify-content:space-between;align-items:center;
+      background:var(--b1);border:1px solid var(--b2);border-radius:var(--rmd);
+      padding:10px 14px;margin-bottom:16px;}
+    .fixed-lbl{font-size:12px;font-weight:700;color:var(--b7);}
+    .fixed-sub{font-size:10px;color:var(--b4);margin-top:2px;}
+    .fixed-amt{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--b8);}
+
+    .cap-warn{border-radius:var(--rmd);padding:10px 14px;margin-bottom:16px;
+      font-size:12px;line-height:1.65;border:1px solid;}
+    .cap-warn.safe{background:var(--gbg);border-color:#86efac;color:var(--gdk);}
+    .cap-warn.warn{background:var(--abg);border-color:#fcd34d;color:#78350f;}
+    .cap-warn.danger{background:var(--rbg);border-color:#fca5a5;color:var(--rdk);}
+
+    .result-panel{border-radius:var(--rlg);overflow:hidden;margin-bottom:14px;border:2px solid var(--b2);}
+    .res-hdr{background:var(--b7);padding:14px 16px 10px;}
+    .verdict-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+    .v-pill{font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px;letter-spacing:.03em;}
+    .v-zero{background:var(--gbg);color:var(--grn);}
+    .v-tax{background:var(--rbg);color:var(--red);}
+    .tax-disp{text-align:right;}
+    .tax-dlbl{font-size:10px;color:var(--b3);font-weight:700;letter-spacing:.06em;}
+    .tax-dval{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:#fff;}
+    .tax-dval.zero{color:#4ade80;}
+    .tax-dval.nonzero{color:#fca5a5;}
+    .cess-note{font-size:10px;color:var(--b3);text-align:right;margin-top:2px;}
+    .prog-sec{padding:0 16px 2px;background:var(--b7);}
+    .prog-lbls{display:flex;justify-content:space-between;font-size:10px;
+      font-family:'JetBrains Mono',monospace;color:var(--b3);margin-bottom:3px;}
+    .prog-track{height:7px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;margin-bottom:10px;}
+    .prog-fill{height:100%;border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1),background .4s;}
+    .math-body{background:var(--b0);padding:14px 16px;}
+    .math-row{display:flex;justify-content:space-between;align-items:center;
+      padding:6px 0;border-bottom:1px dashed var(--b1);font-size:12px;}
+    .math-row:last-child{border-bottom:none;}
+    .ml{color:var(--g6);}
+    .mr{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g8);font-weight:600;}
+    .math-row.ded .mr{color:var(--red);}
+    .math-row.tot{border-top:2px solid var(--b3);padding-top:9px;margin-top:3px;border-bottom:none;}
+    .math-row.tot .ml{font-weight:700;color:var(--b8);font-size:13px;}
+    .math-row.tot .mr{font-size:13px;color:var(--b8);}
+    .math-row.frow .ml{font-weight:700;color:var(--b8);font-size:13px;}
+    .math-row.frow .mr{font-size:13px;color:var(--b8);font-weight:700;}
+    .sec-ref{font-size:9px;color:var(--g4);margin-left:4px;font-family:'JetBrains Mono',monospace;}
+
+    .tip-card{background:var(--b0);border-left:4px solid var(--b4);
+      border-radius:0 var(--rsm) var(--rsm) 0;padding:10px 14px;
+      font-size:12px;color:var(--g7);line-height:1.65;margin-bottom:16px;}
+    .tip-card strong{color:var(--b7);}
+
+    .btn-row{display:flex;gap:10px;}
+    .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+      padding:12px 8px;border-radius:var(--rmd);font-family:'Baloo 2',sans-serif;
+      font-size:13px;font-weight:700;cursor:pointer;border:none;text-decoration:none;
+      transition:transform .15s,box-shadow .15s;}
+    .btn:active{transform:scale(.97);}
+    .btn-yt{background:#ff0000;color:#fff;}
+    .btn-yt:hover{background:#cc0000;box-shadow:0 4px 16px rgba(255,0,0,.3);}
+    .btn-wa{background:#25d366;color:#fff;}
+    .btn-wa:hover{background:#1ebe5d;box-shadow:0 4px 16px rgba(37,211,102,.3);}
+    .btn svg{width:17px;height:17px;flex-shrink:0;}
+
+    /* Facts & Disclaimer cards */
+    .facts-card{background:var(--wh);border-radius:var(--rxl);padding:18px;
+      margin:0 auto 14px;max-width:540px;width:calc(100% - 32px);
+      box-shadow:0 4px 16px rgba(0,0,0,.12);}
+    .fact-item{display:flex;gap:10px;margin-bottom:12px;font-size:12px;line-height:1.65;}
+    .fact-item:last-child{margin-bottom:0;}
+    .fi{font-size:14px;flex-shrink:0;margin-top:1px;}
+    .fb{color:var(--g6);}
+    .fb strong{color:var(--g8);font-weight:600;}
+    .fb .law{color:var(--b5);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;margin-left:4px;}
+
+    .disc-card{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);
+      border-radius:var(--rlg);padding:16px;margin:0 auto 14px;
+      max-width:540px;width:calc(100% - 32px);}
+    .disc-title{font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.08em;
+      text-transform:uppercase;margin-bottom:10px;}
+    .disc-item{display:flex;gap:8px;margin-bottom:8px;font-size:11px;
+      color:rgba(255,255,255,.55);line-height:1.65;}
+    .disc-item:last-child{margin-bottom:0;}
+    .disc-item .di{color:var(--acc);flex-shrink:0;font-weight:700;}
+    .disc-item strong{color:rgba(255,255,255,.8);font-weight:600;}
+
+    .footer-brand{text-align:center;font-size:12px;color:rgba(255,255,255,.3);padding:0 16px;}
+    .footer-brand span{color:var(--acc);font-weight:700;}
+
+    @media(max-width:400px){
+      .sliders-grid{grid-template-columns:1fr;}
+      .hero-title{font-size:22px;}
+      .ctc-inp,.ctc-sym{font-size:22px;}
+      .btn-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="ytpill">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.6 5.8a3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+    </div>
+    <div class="brand">Smart<span>Paisa</span>Guide</div>
+  </div>
+  <div class="hdr-sub">Finance Education · Hindi · India</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⚙️ SALARY RESTRUCTURING TOOL</div>
+  <div class="hero-title">Zero Tax <span class="hi">Checker</span><br>New Tax Regime</div>
+  <div class="hero-sub">Check karo — kya EPF + NPS restructuring se aapka taxable income ₹12L se neeche aa sakta hai.</div>
+</div>
+<div class="fy-row">
+  <div class="fy-chip on">FY 2025-26 (AY 2026-27)</div>
+  <div class="fy-chip on">FY 2026-27 (AY 2027-28)</div>
+  <div class="fy-chip">New Tax Regime Only</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     LOGIN GATE
+════════════════════════════════════════════ -->
+<div id="loginGate">
+  <div class="lock-icon">🔐</div>
+  <div class="gate-title">Free Access — Register Karo</div>
+  <div class="gate-sub">Yeh tool completely free hai. Sirf apna naam aur email daalo — aur tool unlock ho jaayega.</div>
+
+  <div class="gate-benefits">
+    <div class="gate-benefit"><span class="ck">✅</span><span>Salary restructuring planner — CTC ke hisaab se live tax calculation</span></div>
+    <div class="gate-benefit"><span class="ck">✅</span><span>₹7.5L employer cap warning — CA-verified limits ke saath</span></div>
+    <div class="gate-benefit"><span class="ck">✅</span><span>Budget 2025 revised tax slabs + 4% cess included</span></div>
+    <div class="gate-benefit"><span class="ck">✅</span><span>WhatsApp share — apne HR ko instantly bhejo</span></div>
+    <div class="gate-benefit"><span class="ck">✅</span><span>Smart Paisa Guide ke naye tools ka early access</span></div>
+  </div>
+
+  <form id="loginForm" novalidate>
+    <div class="field-wrap">
+      <div class="field-lbl">AAPKA NAAM *</div>
+      <input class="field-inp" type="text" id="fName" placeholder="e.g. Rahul Sharma" autocomplete="name" required/>
+    </div>
+    <div class="field-wrap">
+      <div class="field-lbl">EMAIL ADDRESS *</div>
+      <input class="field-inp" type="email" id="fEmail" placeholder="e.g. rahul@gmail.com" autocomplete="email" required/>
+    </div>
+    <div class="field-wrap">
+      <div class="field-lbl">MOBILE NUMBER (OPTIONAL)</div>
+      <input class="field-inp" type="tel" id="fPhone" placeholder="e.g. 9876543210" autocomplete="tel" maxlength="10" inputmode="numeric"/>
+    </div>
+    <button class="btn-submit" type="submit" id="submitBtn">🚀 Tool Unlock Karo — Free!</button>
+    <div class="gate-err" id="gateErr">Kuch galat hua. Dobara try karein.</div>
+    <div class="gate-ok" id="gateOk">✅ Registered! Tool unlock ho raha hai...</div>
+  </form>
+
+  <div class="gate-terms">
+    Register karke aap Smart Paisa Guide ki <a href="#">Privacy Policy</a> se agree karte hain.<br>
+    Hum spam nahi karte. Sirf useful finance updates milenge.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TOOL (shown after login)
+════════════════════════════════════════════ -->
+<div id="toolWrap">
+
+  <div class="purpose-box">
+    <div class="tag">⚠️ IS TOOL KA MAKSAD</div><br>
+    <strong>Yeh Salary Restructuring Planning Tool hai — exact tax calculator nahi.</strong><br>
+    Sirf salary income assume karta hai. HRA, capital gains, FD interest, rental income include nahi. <strong>Final decision hamesha apne CA se karein.</strong>
+  </div>
+
+  <div class="card">
+
+    <!-- Logged-in user strip -->
+    <div class="user-strip">
+      <div class="user-info">
+        <div class="user-avatar" id="uAvatar">R</div>
+        <div>
+          <div class="user-name" id="uName">Rahul Sharma</div>
+          <div class="user-email" id="uEmail">rahul@gmail.com</div>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="sec-lbl">Apna Annual CTC Daalo</div>
+
+    <div class="ctc-wrap">
+      <div class="ctc-lbl">ANNUAL COST TO COMPANY (CTC)</div>
+      <div class="ctc-row">
+        <span class="ctc-sym">₹</span>
+        <input class="ctc-inp" type="number" id="ctcInp" value="1465000" min="300000" max="15000000" step="5000" inputmode="numeric"/>
+      </div>
+      <div class="ctc-words" id="ctcWords">Fourteen Lakh Sixty-Five Thousand Only</div>
+    </div>
+
+    <div class="sec-lbl">Salary Structure Adjust Karo</div>
+
+    <div class="sliders-grid">
+      <div class="sl-card">
+        <div class="sl-lbl">BASIC SALARY (% OF CTC)</div>
+        <div class="sl-val" id="basicV">50%</div>
+        <input type="range" id="basicS" min="30" max="70" value="50" step="1"/>
+        <div class="sl-cap">30%–70% | Recommended: 50%</div>
+        <div class="sl-note">New Wage Code: 50% mandate</div>
+      </div>
+      <div class="sl-card">
+        <div class="sl-lbl">EMPLOYER NPS (% OF BASIC+DA)</div>
+        <div class="sl-val" id="npsV">14%</div>
+        <input type="range" id="npsS" min="0" max="14" value="14" step="1"/>
+        <div class="sl-cap">Max: 14% | Sec 80CCD(2) [Sec 124*]</div>
+        <div class="sl-note">Private sector 14%: from FY 2025-26</div>
+      </div>
+      <div class="sl-card">
+        <div class="sl-lbl">EMPLOYER EPF (% OF BASIC+DA)</div>
+        <div class="sl-val" id="epfV">12%</div>
+        <input type="range" id="epfS" min="0" max="12" value="12" step="1"/>
+        <div class="sl-cap">Standard: 12% | Sec 10(12)</div>
+        <div class="sl-note">12% parity rule removed Budget 2026</div>
+      </div>
+      <div class="sl-card">
+        <div class="sl-lbl">FESTIVAL VOUCHERS (ANNUAL)</div>
+        <div class="sl-val" id="voucherV">₹0</div>
+        <input type="range" id="voucherS" min="0" max="15000" value="0" step="1000"/>
+        <div class="sl-cap">FY 2026-27: ₹15,000 | FY 2025-26: ₹5,000</div>
+        <div class="sl-note">FY 2026-27 onwards only</div>
+      </div>
+    </div>
+
+    <div class="fixed-row">
+      <div>
+        <div class="fixed-lbl">Standard Deduction <span style="font-size:10px;color:var(--b5);font-family:'JetBrains Mono',monospace;">[Sec 16(ia)]</span></div>
+        <div class="fixed-sub">Fixed flat | New Regime from FY 2023-24 | ₹50K→₹75K from FY 2025-26 (Finance Act 2024)</div>
+      </div>
+      <div class="fixed-amt">₹75,000</div>
+    </div>
+
+    <div class="cap-warn safe" id="capWarn">Loading...</div>
+
+    <div class="sec-lbl">Tax Calculation (Indicative)</div>
+
+    <div class="result-panel">
+      <div class="res-hdr">
+        <div class="verdict-row">
+          <div class="v-pill v-zero" id="vPill">ZERO TAX POSSIBLE ✓</div>
+          <div class="tax-disp">
+            <div class="tax-dlbl">TOTAL TAX + CESS</div>
+            <div class="tax-dval zero" id="taxFinal">₹0</div>
+            <div class="cess-note" id="cessNote">4% H&amp;E Cess Included</div>
+          </div>
+        </div>
+      </div>
+      <div class="prog-sec">
+        <div class="prog-lbls"><span>₹0</span><span>Taxable Income → ₹12L Threshold</span><span>₹12L+</span></div>
+        <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%;background:#4ade80;"></div></div>
+      </div>
+      <div class="math-body">
+        <div class="math-row"><span class="ml">Gross CTC</span><span class="mr" id="mCTC">–</span></div>
+        <div class="math-row ded"><span class="ml">– Standard Deduction<span class="sec-ref">[Sec 16(ia)]</span></span><span class="mr">– ₹75,000</span></div>
+        <div class="math-row ded"><span class="ml">– Employer EPF (exempt)<span class="sec-ref">[Sec 10(12)]</span></span><span class="mr" id="mEPF">–</span></div>
+        <div class="math-row ded"><span class="ml">– Employer NPS<span class="sec-ref">[80CCD(2)/Sec 124*]</span></span><span class="mr" id="mNPS">–</span></div>
+        <div class="math-row ded" id="vRow" style="display:none;"><span class="ml">– Festival Vouchers<span class="sec-ref">[FY 2026-27 only]</span></span><span class="mr" id="mVoucher">–</span></div>
+        <div class="math-row tot"><span class="ml">Net Taxable Income</span><span class="mr" id="mTaxable">–</span></div>
+        <div class="math-row" id="rebateRow"><span class="ml" style="color:var(--grn);">– Sec 87A Rebate<span class="sec-ref" style="color:var(--grn);">[Sec 156, IT Act 2025]</span></span><span class="mr" id="mRebate" style="color:var(--grn);">–</span></div>
+        <div class="math-row"><span class="ml">+ 4% Health &amp; Education Cess</span><span class="mr" id="mCess">₹0</span></div>
+        <div class="math-row frow"><span class="ml">Final Tax Payable (Indicative)</span><span class="mr" id="mFinal">–</span></div>
+      </div>
+    </div>
+
+    <div class="tip-card" id="tipCard">Calculating...</div>
+
+    <div class="btn-row">
+      <a class="btn btn-yt" href="https://www.youtube.com/@SmartPaisaGuide" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.6 5.8a3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Channel Subscribe
+      </a>
+      <button class="btn btn-wa" id="waBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp Share
+      </button>
+    </div>
+  </div>
+
+  <!-- CA FACTS -->
+  <div class="facts-card">
+    <div class="sec-lbl">CA-Verified Facts — FY 2025-26 &amp; FY 2026-27</div>
+    <div class="fact-item"><span class="fi">📌</span><div class="fb"><strong>New Tax Regime Slabs (Budget 2025 — FY 2025-26 &amp; FY 2026-27, same for both):</strong><br>₹0–4L: 0% | ₹4–8L: 5% | ₹8–12L: 10% | ₹12–16L: 15% | ₹16–20L: 20% | ₹20–24L: 25% | Above ₹24L: 30%</div></div>
+    <div class="fact-item"><span class="fi">📌</span><div class="fb"><strong>Section 87A Rebate:</strong><span class="law">[Sec 156, IT Act 2025]</span><br>Taxable income ≤ ₹12L → Full rebate up to ₹60,000 → Zero income tax. Both FY 2025-26 &amp; FY 2026-27. NOT on special rate income (LTCG/STCG). Resident individuals only.</div></div>
+    <div class="fact-item"><span class="fi">📌</span><div class="fb"><strong>Employer NPS — Sec 80CCD(2):</strong><span class="law">[Sec 124, IT Act 2025*]</span><br>14% of Basic+DA — both old &amp; new regime. Private sector raised 10%→14% via Finance Act 2024, <strong>effective FY 2025-26</strong>. Employee's own NPS not deductible in new regime.</div></div>
+    <div class="fact-item"><span class="fi">🚨</span><div class="fb"><strong>₹7.5L Aggregate Employer Cap:</strong><span class="law">[Sec 17(2)(vii) / IT Act 2025 Schedule III]</span><br>EPF + NPS + Superannuation combined: max ₹7.5L/year tax-free. Excess = taxable perquisite. Live warning in tool. CA se verify karein.</div></div>
+    <div class="fact-item"><span class="fi">📌</span><div class="fb"><strong>Standard Deduction:</strong><span class="law">[Sec 16(ia)]</span><br>₹75,000 flat — enhanced from ₹50,000 via Finance Act 2024, effective <strong>FY 2025-26</strong>. New regime mein available. No documentation needed.</div></div>
+    <div class="fact-item"><span class="fi">📌</span><div class="fb"><strong>Festival Vouchers:</strong><br>FY 2025-26 limit: <strong>₹5,000</strong> (IT Act 1961). From FY 2026-27: <strong>₹15,000</strong> (IT Act 2025). Slider clearly labelled accordingly.</div></div>
+    <div class="fact-item"><span class="fi">📌</span><div class="fb"><strong>4% Health &amp; Education Cess:</strong><br>On income tax amount. If Sec 87A rebate fully wipes tax → Cess = ₹0. Surcharge (for income above ₹50L) NOT included in this tool.</div></div>
+    <div class="fact-item"><span class="fi">📌</span><div class="fb"><strong>IT Act 2025 Section Numbers (from April 1, 2026):</strong><br>80CCD(2) → Sec 124 | 87A → Sec 156. For FY 2025-26 ITR (filed July 2026): old section numbers still apply. *New numbers from Tax Year 2026-27 onwards.</div></div>
+  </div>
+
+  <!-- DISCLAIMERS -->
+  <div class="disc-card">
+    <div class="disc-title">⚠️ Important Disclaimers — Zaroor Padhein</div>
+    <div class="disc-item"><span class="di">1.</span><span><strong>Educational Tool Only:</strong> Yeh calculator tax advice, legal advice, ya CA opinion nahi hai. Sirf salary restructuring planning ke liye hai.</span></div>
+    <div class="disc-item"><span class="di">2.</span><span><strong>Salary Only Assumed:</strong> Tool assume karta hai salary ek-maatra income hai. HRA, LTA, capital gains, rental income, FD interest, freelance income hone par actual tax significantly alag hoga.</span></div>
+    <div class="disc-item"><span class="di">3.</span><span><strong>Employer Participation Required:</strong> NPS benefit tabhi milega jab employer NPS offer kare. HR negotiation required — guaranteed nahi hai.</span></div>
+    <div class="disc-item"><span class="di">4.</span><span><strong>₹7.5L Cap — Critical:</strong> EPF + NPS + Superannuation combined ₹7.5L se upar = taxable perquisite [Sec 17(2)(vii)]. Tool warning deta hai — CA se final confirm karein.</span></div>
+    <div class="disc-item"><span class="di">5.</span><span><strong>Surcharge Excluded:</strong> Income ₹50L+ par surcharge lagta hai — is tool mein calculate nahi hota. High-CTC professionals CA se milein.</span></div>
+    <div class="disc-item"><span class="di">6.</span><span><strong>New Regime Only:</strong> Old regime mein HRA, 80C, 80D, home loan interest milte hain. Dono compare karke hi decide karein.</span></div>
+    <div class="disc-item"><span class="di">7.</span><span><strong>EPF Applicability:</strong> EPF mandatory tabhi hai jab 20+ employees ka establishment ho. Basic ₹15,000/month se upar ke employees ke liye employer statutory EPF sirf ₹15K ceiling tak compulsory hai.</span></div>
+    <div class="disc-item"><span class="di">8.</span><span><strong>Not SEBI Registered:</strong> Smart Paisa Guide SEBI registered investment advisor nahi hai. Sirf financial education. Tax/investment decisions apne CA / SEBI registered advisor se karein.</span></div>
+    <div class="disc-item"><span class="di">9.</span><span><strong>Tax Laws Change:</strong> Information May 2026 research par based. Always verify from <strong>incometax.gov.in</strong>. Tax rules budget se badal sakti hain.</span></div>
+    <div class="disc-item"><span class="di">10.</span><span><strong>No Accuracy Guarantee:</strong> Tool mein rounding aur simplifications hain. Actual tax Form 16, AIS statement aur ITR filing ke baad confirm hoti hai.</span></div>
+  </div>
+
+  <div class="footer-brand">Made with ❤️ by <span>Smart Paisa Guide</span> | For Financial Education Only | Not Tax Advice</div>
+
+</div><!-- /toolWrap -->
+
+<script>
+  /* ─────────────────────────────────────────
+     CONFIG — Replace with your Web3Forms key
+  ───────────────────────────────────────── */
+  const W3F_KEY = 'e9a5a2ba-9f14-4b8e-8ee8-17fefb7b91a5'; // ← paste your key here
+
+  /* ─────────────────────────────────────────
+     SESSION HELPERS
+  ───────────────────────────────────────── */
+  const SS = {
+    get: k => { try { return JSON.parse(sessionStorage.getItem('spg_ztc_'+k)); } catch(e){ return null; } },
+    set: (k,v) => { try { sessionStorage.setItem('spg_ztc_'+k, JSON.stringify(v)); } catch(e){} },
+    clear: () => { ['name','email','phone'].forEach(k => sessionStorage.removeItem('spg_ztc_'+k)); }
+  };
+
+  /* ─────────────────────────────────────────
+     DOM
+  ───────────────────────────────────────── */
+  const loginGate = document.getElementById('loginGate');
+  const toolWrap  = document.getElementById('toolWrap');
+
+  function showTool(name, email) {
+    loginGate.style.display = 'none';
+    toolWrap.style.display  = 'block';
+    const init = (name||'U')[0].toUpperCase();
+    document.getElementById('uAvatar').textContent = init;
+    document.getElementById('uName').textContent   = name || 'User';
+    document.getElementById('uEmail').textContent  = email || '';
+    update();
+  }
+
+  /* Auto-login if session exists */
+  (function() {
+    const n = SS.get('name'), e = SS.get('email');
+    if (n && e) showTool(n, e);
+  })();
+
+  /* ─────────────────────────────────────────
+     FORM SUBMIT → Web3Forms
+  ───────────────────────────────────────── */
+  document.getElementById('loginForm').addEventListener('submit', async function(ev) {
+    ev.preventDefault();
+    const name  = document.getElementById('fName').value.trim();
+    const email = document.getElementById('fEmail').value.trim();
+    const phone = document.getElementById('fPhone').value.trim();
+    const btn   = document.getElementById('submitBtn');
+    const err   = document.getElementById('gateErr');
+    const ok    = document.getElementById('gateOk');
+
+    err.style.display = 'none';
+    ok.style.display  = 'none';
+
+    if (!name) { err.textContent='Kripya apna naam likhein.'; err.style.display='block'; return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      err.textContent='Valid email address likhein.'; err.style.display='block'; return;
+    }
+
+    btn.disabled   = true;
+    btn.innerHTML  = '<span class="spin"></span> Registering...';
+
+    try {
+      const payload = {
+        access_key: W3F_KEY,
+        subject:    'New Lead: Zero Tax Calculator — Smart Paisa Guide',
+        from_name:  'Smart Paisa Guide Tool',
+        name:       name,
+        email:      email,
+        phone:      phone || 'Not provided',
+        tool:       'Zero Tax Salary Restructuring Calculator',
+        timestamp:  new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata'}),
+        message:    `New registration from Zero Tax Calculator.\nName: ${name}\nEmail: ${email}\nPhone: ${phone||'N/A'}`
+      };
+
+      const res  = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        ok.style.display = 'block';
+        SS.set('name', name);
+        SS.set('email', email);
+        SS.set('phone', phone);
+        setTimeout(() => showTool(name, email), 900);
+      } else {
+        throw new Error(data.message || 'Web3Forms error');
+      }
+    } catch(e) {
+      console.warn('Web3Forms error:', e);
+      // Fallback: still let user in (graceful degradation)
+      err.textContent = 'Network issue — tool unlock ho raha hai...';
+      err.style.color = 'var(--amb)';
+      err.style.display = 'block';
+      SS.set('name', name);
+      SS.set('email', email);
+      setTimeout(() => showTool(name, email), 1200);
+    } finally {
+      btn.disabled  = false;
+      btn.innerHTML = '🚀 Tool Unlock Karo — Free!';
+    }
+  });
+
+  /* Logout */
+  document.getElementById('logoutBtn').addEventListener('click', function() {
+    SS.clear();
+    toolWrap.style.display  = 'none';
+    loginGate.style.display = 'block';
+    document.getElementById('fName').value  = '';
+    document.getElementById('fEmail').value = '';
+    document.getElementById('fPhone').value = '';
+  });
+
+  /* ─────────────────────────────────────────
+     CALCULATOR LOGIC
+  ───────────────────────────────────────── */
+  const INR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  // Budget 2025 New Regime slabs — same for FY 2025-26 & FY 2026-27
+  function baseTax(income) {
+    if (income <= 400000) return 0;
+    let t=0, r=income-400000;
+    const b=[[400000,.05],[400000,.10],[400000,.15],[400000,.20],[400000,.25],[Infinity,.30]];
+    for(const [c,rate] of b){ if(r<=0)break; const ch=Math.min(r,c); t+=ch*rate; r-=ch; }
+    return t;
+  }
+
+  function fullCalc(taxable) {
+    const bt = baseTax(taxable);
+    if (taxable <= 1200000) return {bt, rebate:bt, tax:0, cess:0, final:0, hasRebate:true};
+    const excess = taxable - 1200000;
+    const tax = Math.min(bt, excess);  // marginal relief
+    const cess = Math.round(tax * 0.04);
+    return {bt, rebate:0, tax, cess, final:tax+cess, hasRebate:false};
+  }
+
+  function toWords(n) {
+    n=Math.round(n); if(!n) return 'Zero';
+    const cr=Math.floor(n/1e7),lac=Math.floor((n%1e7)/1e5),th=Math.floor((n%1e5)/1e3),rem=n%1e3;
+    let s='';
+    if(cr) s+=cr+' Crore ';
+    if(lac) s+=lac+' Lakh ';
+    if(th) s+=th+' Thousand ';
+    if(rem) s+=rem+' ';
+    return s.trim()+' Only';
+  }
+
+  function update() {
+    const ctc     = parseFloat(document.getElementById('ctcInp').value)||0;
+    const bPct    = parseFloat(document.getElementById('basicS').value)/100;
+    const nPct    = parseFloat(document.getElementById('npsS').value)/100;
+    const ePct    = parseFloat(document.getElementById('epfS').value)/100;
+    const voucher = parseFloat(document.getElementById('voucherS').value)||0;
+
+    document.getElementById('basicV').textContent   = Math.round(bPct*100)+'%';
+    document.getElementById('npsV').textContent     = Math.round(nPct*100)+'%';
+    document.getElementById('epfV').textContent     = Math.round(ePct*100)+'%';
+    document.getElementById('voucherV').textContent = INR(voucher);
+    document.getElementById('ctcWords').textContent = toWords(ctc);
+    document.getElementById('vRow').style.display   = voucher>0 ? 'flex':'none';
+
+    const basic    = ctc*bPct;
+    const epfAmt   = basic*ePct;
+    const npsAmt   = basic*nPct;
+    const totalDed = 75000+epfAmt+npsAmt+voucher;
+    const taxable  = Math.max(0, ctc-totalDed);
+    const combined = epfAmt+npsAmt;
+
+    // ₹7.5L cap warning
+    const cw=document.getElementById('capWarn');
+    const LAW=`<span style="font-family:'JetBrains Mono',monospace;font-size:10px;">[Sec 17(2)(vii) / Schedule III]</span>`;
+    if(combined<=750000){
+      cw.className='cap-warn safe';
+      cw.innerHTML=`<strong>✅ Employer ₹7.5L Cap: Safe</strong> — EPF+NPS = ${INR(combined)} (₹7.5L limit ke andar). ${LAW}`;
+    } else if(combined<=900000){
+      cw.className='cap-warn warn';
+      cw.innerHTML=`<strong>⚠️ Caution:</strong> EPF+NPS = ${INR(combined)} — ₹7.5L cap approach ho raha hai. Excess ${INR(combined-750000)} taxable ho sakta hai. CA se verify karein. ${LAW}`;
+    } else {
+      cw.className='cap-warn danger';
+      cw.innerHTML=`<strong>🚨 ₹7.5L Cap Exceeded!</strong> EPF+NPS = ${INR(combined)} — Excess ${INR(combined-750000)} taxable perquisite ban jaayega. Sliders adjust karo! ${LAW}`;
+    }
+
+    const {bt,rebate,tax,cess,final,hasRebate} = fullCalc(taxable);
+    const isZero = final===0;
+
+    document.getElementById('mCTC').textContent     = INR(ctc);
+    document.getElementById('mEPF').textContent     = '– '+INR(epfAmt);
+    document.getElementById('mNPS').textContent     = '– '+INR(npsAmt);
+    document.getElementById('mVoucher').textContent = '– '+INR(voucher);
+    document.getElementById('mTaxable').textContent = INR(taxable);
+    document.getElementById('mCess').textContent    = INR(cess);
+    document.getElementById('mFinal').textContent   = INR(final);
+    document.getElementById('taxFinal').textContent = isZero?'₹0':INR(final);
+    document.getElementById('taxFinal').className   = 'tax-dval '+(isZero?'zero':'nonzero');
+    document.getElementById('cessNote').textContent = cess===0?'4% Cess: ₹0 (Rebate Applied)':'4% H&E Cess Included';
+
+    const rRow=document.getElementById('rebateRow'), mReb=document.getElementById('mRebate');
+    if(hasRebate){ mReb.textContent=`– ${INR(bt)} (Sec 87A Full Rebate)`; mReb.style.color='var(--grn)'; rRow.style.display='flex'; }
+    else if(bt!==tax){ mReb.textContent=`Marginal relief — tax limited to ${INR(tax)}`; mReb.style.color='var(--amb)'; rRow.style.display='flex'; }
+    else { rRow.style.display='none'; }
+
+    const pill=document.getElementById('vPill');
+    pill.textContent=isZero?'ZERO TAX POSSIBLE ✓':'TAX LAGEGA ✗';
+    pill.className='v-pill '+(isZero?'v-zero':'v-tax');
+
+    const pct=Math.min(100,(taxable/1200000)*100);
+    const fill=document.getElementById('progFill');
+    fill.style.width=pct.toFixed(1)+'%';
+    fill.style.background=isZero?'#4ade80':pct>100?'#f87171':'#facc15';
+
+    const tip=document.getElementById('tipCard');
+    if(combined>750000){ tip.innerHTML=`<strong>🚨 CA Alert:</strong> ₹7.5L aggregate cap exceed ho raha hai. NPS ya EPF slider kam karo taaki combined ₹7.5L se neeche rahe.`; }
+    else if(isZero){ tip.innerHTML=`<strong>✅ Restructuring Plan Ready!</strong> Basic ${Math.round(bPct*100)}% + EPF ${Math.round(ePct*100)}% + NPS ${Math.round(nPct*100)}% ke saath taxable income ₹12L se neeche aa rahi hai. <strong>Yeh numbers apne HR ko forward karein aur CA se validate karwayein.</strong>`; }
+    else if(nPct<0.14&&taxable>1200000){ tip.innerHTML=`<strong>💡 Suggestion:</strong> Employer NPS slider <strong>14%</strong> tak badhao — Sec 80CCD(2) deduction 80C limit se alag aur extra faida deti hai.`; }
+    else if(bPct<0.5&&taxable>1200000){ tip.innerHTML=`<strong>💡 Suggestion:</strong> Basic <strong>50% of CTC</strong> karwao — isse EPF+NPS ka base badhega aur deduction zyada hogi.`; }
+    else { tip.innerHTML=`<strong>💡 Note:</strong> Is CTC par in parameters se zero tax nahi ho raha. CA se additional options explore karein ya old regime compare karein.`; }
+  }
+
+  /* WhatsApp */
+  document.getElementById('waBtn').addEventListener('click', function() {
+    const ctc=parseFloat(document.getElementById('ctcInp').value)||0;
+    const isZero=document.getElementById('taxFinal').classList.contains('zero');
+    const taxTxt=document.getElementById('taxFinal').textContent;
+    const status=isZero?'✅ ZERO TAX possible hai!':`Tax = ${taxTxt} (indicative)`;
+    const msg=encodeURIComponent(
+      `⚡ *Salary Restructuring Tool — Smart Paisa Guide*\n\n`+
+      `💼 CTC: ${INR(ctc)}\n`+
+      `📊 New Tax Regime Result: ${status}\n\n`+
+      `🔧 Free tool — apna bhi check karo:\nhttps://smartpaisaguide.github.io/zero-tax-calculator\n\n`+
+      `▶️ Full video:\nhttps://www.youtube.com/@SmartPaisaGuide\n\n`+
+      `_⚠️ Educational tool only. CA se zaroor milein._\n`+
+      `_Smart Paisa Guide ke saath judey raho_ 🙏`
+    );
+    window.open('https://wa.me/?text='+msg,'_blank');
+  });
+
+  ['ctcInp','basicS','npsS','epfS','voucherS'].forEach(id=>
+    document.getElementById(id).addEventListener('input', update)
+  );
+</script>
+</body>
+</html>
